@@ -1,0 +1,421 @@
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Airdrop</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #0b0f1a;
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            user-select: none;
+        }
+
+        .app {
+            max-width: 500px;
+            margin: auto;
+            min-height: 100vh;
+            padding: 20px 16px 90px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00e5ff, #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .username {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .coin-name {
+            color: #8d95a8;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        /* Balance */
+        .balance-section {
+            text-align: center;
+            margin-top: 45px;
+        }
+
+        .balance-label {
+            color: #8992a6;
+            font-size: 14px;
+        }
+
+        .balance {
+            font-size: 42px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .balance span {
+            color: #00e5ff;
+            font-size: 18px;
+        }
+
+        /* Coin */
+        .coin-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 35px;
+        }
+
+        .coin {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+
+            background:
+                radial-gradient(circle at 35% 30%, #5ff5ff, #087eaa 45%, #172554 75%);
+
+            border: 8px solid #1e293b;
+
+            box-shadow:
+                0 0 30px rgba(0, 229, 255, 0.35),
+                inset 0 0 25px rgba(255,255,255,0.2);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 70px;
+            cursor: pointer;
+
+            transition: transform 0.08s;
+        }
+
+        .coin:active {
+            transform: scale(0.94);
+        }
+
+        /* Energy */
+        .energy {
+            margin-top: 30px;
+        }
+
+        .energy-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .energy-value {
+            color: #ffd166;
+        }
+
+        .energy-bar {
+            width: 100%;
+            height: 9px;
+            background: #1c2435;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .energy-fill {
+            width: 85%;
+            height: 100%;
+            background: linear-gradient(90deg, #ffd166, #ff9f1c);
+            border-radius: 20px;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .stat {
+            flex: 1;
+            background: #121827;
+            border: 1px solid #202a3d;
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stat-title {
+            color: #8992a6;
+            font-size: 11px;
+        }
+
+        .stat-value {
+            margin-top: 6px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+
+
+
+
+
+
+        .navigation {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+
+            width: min(500px, 100%);
+
+            background: rgba(15, 20, 34, 0.96);
+            border-top: 1px solid #202a3d;
+
+            display: flex;
+            justify-content: space-around;
+
+            padding: 12px 5px 15px;
+
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-item {
+            color: #717b91;
+            text-align: center;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .nav-icon {
+            font-size: 21px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item.active {
+            color: #00e5ff;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Header -->
+    <div class="header">
+
+        <div class="profile">
+            <div class="avatar">👤</div>
+
+            <div>
+                <div class="username" id="username">
+                    Player
+                </div>
+
+                <div class="coin-name">
+                    My Airdrop
+                </div>
+            </div>
+        </div>
+
+        <div>⚙️</div>
+
+    </div>
+
+
+    <!-- Balance -->
+    <div class="balance-section">
+
+        <div class="balance-label">
+            رصيدك
+        </div>
+
+        <div class="balance">
+            <span>🪙</span>
+            <span id="balance">12,450</span>
+        </div>
+
+    </div>
+
+
+    <!-- Coin -->
+    <div class="coin-container">
+
+        <div class="coin" id="coin">
+            🪙
+        </div>
+
+    </div>
+
+
+    <!-- Energy -->
+    <div class="energy">
+
+        <div class="energy-header">
+
+            <span>⚡ الطاقة</span>
+
+            <span class="energy-value">
+                <span id="energy">850</span> / 1000
+            </span>
+
+        </div>
+
+        <div class="energy-bar">
+
+            <div
+                class="energy-fill"
+                id="energyFill">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Stats -->
+    <div class="stats">
+
+        <div class="stat">
+
+            <div class="stat-title">
+                الكسب لكل ضغطة
+            </div>
+
+            <div class="stat-value">
+                +1 🪙
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-title">
+                مكافأة يومية
+            </div>
+
+            <div class="stat-value">
+                +100 🪙
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Navigation -->
+<div class="navigation">
+
+    <div class="nav-item active">
+        <div class="nav-icon">🏠</div>
+        الرئيسية
+    </div>
+
+    <div class="nav-item">
+        <div class="nav-icon">🎁</div>
+        المهام
+    </div>
+
+    <div class="nav-item">
+        <div class="nav-icon">👥</div>
+        الأصدقاء
+    </div>
+
+    <div class="nav-item">
+        <div class="nav-icon">🪂</div>
+        الإيردروب
+    </div>
+
+</div>
+
+
+<script>
+
+    // Telegram Mini App
+    const tg = window.Telegram.WebApp;
+
+    tg.ready();
+    tg.expand();
+
+
+    // User
+    if (tg.initDataUnsafe &&
+        tg.initDataUnsafe.user) {
+
+        const user = tg.initDataUnsafe.user;
+
+        document.getElementById("username").textContent =
+            user.first_name || "Player";
+    }
+
+
+    // Game variables
+    let balance = 12450;
+    let energy = 850;
+
+    const coin = document.getElementById("coin");
+
+    const balanceElement =
+        document.getElementById("balance");
+
+    const energyElement =
+        document.getElementById("energy");
+
+    const energyFill =
+        document.getElementById("energyFill");
+
+
+    // Tap
+    coin.addEventListener("click", function () {
+
+        if (energy <= 0) {
+            return;
+        }
+
+        balance += 1;
+        energy -= 1;
+
+        balanceElement.textContent =
+            balance.toLocaleString();
+
+        energyElement.textContent =
+            energy;
+
+        energyFill.style.width =
+            (energy / 1000 * 100) + "%";
+
+    });
+
+</script>
+
+</body>
+</html>
